@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">Jogadores da Partida</h2>
+<form method="POST" class="flex gap-2 mb-4">
+  <input type="text" name="name" placeholder="Nome do jogador" class="flex-1 bg-white/10 px-3 py-2 rounded-lg">
+  <button type="submit" class="px-4 py-2 bg-cyan-500 rounded-lg text-black font-semibold">Adicionar</button>
+</form>
+
+<ul class="space-y-2">
+  {% for p in players %}
+  <li class="flex items-center justify-between bg-white/10 p-2 rounded-lg">
+    <span>{{ p.name }}</span>
+    <a href="{{ url_for('remove_player', pid=p.id) }}" class="text-red-400">Remover</a>
+  </li>
+  {% else %}
+  <p class="text-white/60">Nenhum jogador adicionado.</p>
+  {% endfor %}
+</ul>
+{% endblock %}

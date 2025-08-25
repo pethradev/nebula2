@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">Minha Ficha</h2>
+
+<h3 class="text-xl mb-2">Recursos</h3>
+<div class="grid md:grid-cols-3 gap-4 mb-6">
+  {% for cat, items in resources.items() %}
+  <div>
+    <h4 class="text-white/80 mb-2 font-semibold">{{ cat|capitalize }}</h4>
+    <div class="flex flex-col gap-2">
+      {% for k in items %}
+      <div class="flex items-center justify-between bg-white/5 px-3 py-2 rounded-lg">
+        <span>{{ k }}</span>
+        <div class="flex gap-2">
+          <a href="{{ url_for('update_resource', res=k, action='dec') }}" class="px-2 bg-white/10 rounded">-</a>
+          <span>{{ sheet.resources[k] }}</span>
+          <a href="{{ url_for('update_resource', res=k, action='inc') }}" class="px-2 bg-white/10 rounded">+</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h3 class="text-xl mb-2">Fragmentos de Cura (Vacinas: {{ sheet.vaccines }})</h3>
+<div class="grid md:grid-cols-3 gap-4 mb-6">
+  {% for cat in ["Básica", "Avançada", "Experimental/Alienígena"] %}
+  <div class="bg-white/5 rounded-lg p-3">
+    <h4 class="font-semibold mb-2">{{ cat }}</h4>
+    {% for f in frags if f.category == cat %}
+    <div class="flex items-center justify-between bg-white/5 px-2 py-1 rounded mb-1">
+      <span class="text-sm">{{ f.name }}</span>
+      <div class="flex gap-2">
+        <a href="{{ url_for('update_fragment', fname=f.name, action='dec') }}" class="px-2 bg-white/10 rounded">-</a>
+        <span>{{ sheet.frag_counts.get(f.name, 0) }}</span>
+        <a href="{{ url_for('update_fragment', fname=f.name, action='inc') }}" class="px-2 bg-white/10 rounded">+</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+
+<h3 class="text-xl mb-2">Suspeitas de Contaminação</h3>
+<div class="grid md:grid-cols-3 gap-2 mb-6">
+  {% for p in players %}
+  <a href="{{ url_for('toggle_suspect', pid=p.id) }}" class="flex items-center gap-2 bg-white/5 px-3 py-2 rounded">
+    <input type="checkbox" {% if sheet.suspects.get(p.id|string) %}checked{% endif %}>
+    {{ p.name }}
+  </a>
+  {% else %}
+  <p class="text-white/60">Nenhum jogador para marcar.</p>
+  {% endfor %}
+</div>
+
+<h3 class="text-xl mb-2">Anotações</h3>
+<form method="POST">
+  <textarea name="notes" rows="4" class="w-full bg-white/10 rounded-lg p-2">{{ sheet.notes }}</textarea>
+  <button type="submit" class="mt-2 px-4 py-2 bg-cyan-500 rounded-lg text-black font-semibold">Salvar</button>
+</form>
+{% endblock %}

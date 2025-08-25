@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>A Sombra da Nébula</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen text-white font-sans bg-gradient-to-b from-slate-950 via-slate-900 to-black">
+  <header class="sticky top-0 bg-black/30 backdrop-blur border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-fuchsia-500"></div>
+        <div>
+          <div class="text-lg font-bold">A Sombra da Nébula</div>
+          <div class="text-xs text-white/60">Ficha • Sorteador • Tema espacial</div>
+        </div>
+      </div>
+      <nav class="flex gap-2">
+        <a href="{{ url_for('setup') }}" class="px-3 py-1 rounded-xl {{ 'bg-cyan-500 text-black' if request.endpoint == 'setup' else 'bg-white/5' }}">Jogadores</a>
+        <a href="{{ url_for('player_sheet') }}" class="px-3 py-1 rounded-xl {{ 'bg-cyan-500 text-black' if request.endpoint == 'player_sheet' else 'bg-white/5' }}">Minha Ficha</a>
+        <a href="{{ url_for('cards') }}" class="px-3 py-1 rounded-xl {{ 'bg-cyan-500 text-black' if request.endpoint == 'cards' else 'bg-white/5' }}">Cartas</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="py-6 text-center text-white/50 text-sm">
+    MVP — Flask + Tailwind
+  </footer>
+</body>
+</html>

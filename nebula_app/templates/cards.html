@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">Sorteador de Eventos</h2>
+<form method="POST" class="flex gap-2 mb-4">
+  <select name="type" class="bg-white/10 px-2 py-1 rounded">
+    <option value="Nave" {% if type == "Nave" %}selected{% endif %}>Nave</option>
+    <option value="Espacial" {% if type == "Espacial" %}selected{% endif %}>Espacial</option>
+  </select>
+  <select name="filter" class="bg-white/10 px-2 py-1 rounded">
+    {% for c in categories %}
+    <option value="{{ c }}" {% if filter == c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" name="draw" class="px-4 py-2 bg-cyan-500 rounded text-black font-semibold">Sortear</button>
+</form>
+
+{% if last_card %}
+<div class="bg-white/5 p-4 rounded-lg">
+  <div class="text-sm text-white/60">{{ last_card.category }}</div>
+  <h3 class="text-xl font-bold">{{ last_card.title }}</h3>
+  <p class="italic mb-2">“{{ last_card.narrative }}”</p>
+  <p><span class="font-semibold text-cyan-300">Efeito:</span> {{ last_card.effect }}</p>
+</div>
+{% else %}
+<p class="text-white/60">Clique em <b>Sortear</b> para começar.</p>
+{% endif %}
+{% endblock %}
